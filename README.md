@@ -29,21 +29,6 @@ npm run check:package  # pack した tarball を、使う側と同じ形で読�
 
 PR では `.github/workflows/check.yml` が同じ検査を流す。
 
-## 作った直後にやること
-
-<!-- やり終えたら、この節は消す -->
-
-### npmjs.com の設定
-
-このパッケージは nagiyu-platform から npmjs.com へ公開済みなので、初回のトークンは要らない。
-
-1. npmjs.com の `@nagiyu/aws` の Settings → Trusted Publisher に、GitHub Actions として次を追加で登録する (nagiyu-platform 向けの登録は残る)
-   - Organization or user: `nagiyu`
-   - Repository: `nagiyu-aws`
-   - Workflow filename: `publish.yml`
-   - allowed actions に `npm publish` を付ける。付けないと publish が 403 になる
-2. 登録から 2 日以内に、最初の publish を成功させる。成功しないと登録が失効する
-
 ## ブランチとリリース
 
 - 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
