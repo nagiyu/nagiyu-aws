@@ -1,0 +1,2 @@
+# 文書は prettier にかけない。表記は nagiyu-platform の表記規約で揃えており、prettier の整形とぶつかるため
+*.md
