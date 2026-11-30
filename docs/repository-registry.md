@@ -2,6 +2,7 @@
 sources:
   - src/dynamodb/repository-registry.ts
   - src/dynamodb/repository-factory.ts
+sources_hash: 21c4bce445bbf28377a5aaf15b0dd2e7f5fece0214a813cf9731693ef5fcf9c3
 ---
 
 # リポジトリの登録と生成

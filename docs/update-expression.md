@@ -1,6 +1,7 @@
 ---
 sources:
   - src/dynamodb/helpers.ts
+sources_hash: af4a4fee2c4ac07f093111e91d8da35d7739cf38fc51c56666201cca0122aa9c
 ---
 
 # 更新式の組み立て

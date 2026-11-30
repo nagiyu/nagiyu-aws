@@ -2,6 +2,7 @@
 sources:
   - src/crypto/encryption.ts
   - src/crypto/types.ts
+sources_hash: 43457aa7164e50cb2678108998bc159f0b212b1746d012837e073e6c0c8502eb
 ---
 
 # 暗号化
