@@ -1,6 +1,7 @@
 ---
 sources:
   - src/dynamodb/batch.ts
+sources_hash: 3ee277e17ee1b11b973b5de0484d066309f161530116c5a5062e67033241a6f9
 ---
 
 # バッチの書き込みと取得

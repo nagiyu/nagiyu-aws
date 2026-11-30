@@ -2,6 +2,7 @@
 sources:
   - src/dynamodb/mapper/entity-mapper.interface.ts
   - src/dynamodb/mapper/patch-values.ts
+sources_hash: 4ac58c3e604dabd28f9b9ddfa9b22b25d794f86078358c91674689002b0f898d
 ---
 
 # EntityMapper

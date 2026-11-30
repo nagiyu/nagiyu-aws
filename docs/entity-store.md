@@ -4,6 +4,7 @@ sources:
   - src/dynamodb/store/entity-store-support.ts
   - src/dynamodb/store/dynamodb-entity-store.ts
   - src/dynamodb/store/in-memory-entity-store.ts
+sources_hash: ad4aa91327ab2e0c0ec40fe7dc557648cd9664a3c451366dfcd3a705cf21c136
 ---
 
 # EntityStore

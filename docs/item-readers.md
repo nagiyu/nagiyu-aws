@@ -1,6 +1,7 @@
 ---
 sources:
   - src/dynamodb/validators.ts
+sources_hash: 0bd5302ea93dc61bda2ed0fc82f18436642b06f4b8e53f0711d697d8dc181d74
 ---
 
 # Item の読み取りと検証

@@ -1,6 +1,7 @@
 ---
 sources:
   - src/dynamodb/in-memory/single-table-store.ts
+sources_hash: fe9cc61eb859f0e01080bcf3b9e09f30816c745faaffb458be05cb19cd3e1d31
 ---
 
 # InMemorySingleTableStore
