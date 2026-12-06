@@ -3,7 +3,7 @@ sources:
   - src/testing/dynamodb-local.ts
   - src/testing/index.ts
   - package.json
-sources_hash: 2ddf48ddc57890c042f44cd1eb3f2523420b538b8b5c4b7912be35fce308c13e
+sources_hash: 41d4d9c7ea1de89526f0a4b479345206fde540bd87fb8c56e2c240cf71515838
 ---
 
 # DynamoDB Local のテスト補助
