@@ -152,6 +152,7 @@ describe('S3 Client', () => {
         Bucket: 'test-bucket',
         Key: 'uploads/test-key.mp4',
         ContentType: 'video/mp4',
+        ContentLength: undefined,
       });
     });
 
@@ -174,6 +175,32 @@ describe('S3 Client', () => {
         Bucket: 'test-bucket',
         Key: 'uploads/test-key.mp4',
         ContentType: undefined,
+        ContentLength: undefined,
+      });
+    });
+
+    it('contentLength を渡すと PutObjectCommand の ContentLength に入る', async () => {
+      const mockedGetSignedUrl = getSignedUrl as jest.MockedFunction<typeof getSignedUrl>;
+      mockedGetSignedUrl.mockResolvedValue('https://example.com/upload-url');
+      const mockClient = {} as unknown as S3Client;
+
+      await createPresignedUploadUrl(
+        {
+          bucketName: 'test-bucket',
+          key: 'uploads/test-key.mp4',
+          contentType: 'video/mp4',
+          contentLength: 1048576,
+          expiresIn: 60,
+        },
+        mockClient
+      );
+
+      const MockedPutObjectCommand = PutObjectCommand as jest.MockedClass<typeof PutObjectCommand>;
+      expect(MockedPutObjectCommand).toHaveBeenCalledWith({
+        Bucket: 'test-bucket',
+        Key: 'uploads/test-key.mp4',
+        ContentType: 'video/mp4',
+        ContentLength: 1048576,
       });
     });
 
