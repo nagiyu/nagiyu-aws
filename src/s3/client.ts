@@ -113,12 +113,18 @@ export interface PresignedUrlOptions {
  */
 export interface PresignedUploadUrlOptions extends PresignedUrlOptions {
   contentType?: string;
+  /**
+   * アップロードする本体のバイト数。
+   * 渡すと `content-length` が署名に含まれ、違うサイズの PUT を S3 が拒む。
+   * 省略すると、URL はサイズを縛らない。
+   */
+  contentLength?: number;
 }
 
 /**
  * アップロード用 Presigned URL（PUT）を生成する。
  *
- * @param options - バケット名・キー・有効期限・Content-Type
+ * @param options - バケット名・キー・有効期限・Content-Type・本体のバイト数
  * @param client - S3 クライアント（省略時は getS3Client() を使用）
  * @returns アップロード用 Presigned URL
  */
@@ -126,12 +132,13 @@ export async function createPresignedUploadUrl(
   options: PresignedUploadUrlOptions,
   client: S3Client = getS3Client()
 ): Promise<string> {
-  const { bucketName, key, contentType, expiresIn } = options;
+  const { bucketName, key, contentType, contentLength, expiresIn } = options;
 
   const command = new PutObjectCommand({
     Bucket: bucketName,
     Key: key,
     ContentType: contentType,
+    ContentLength: contentLength,
   });
 
   return getSignedUrl(client, command, { expiresIn });
