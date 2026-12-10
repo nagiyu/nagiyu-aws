@@ -1,6 +1,7 @@
 ---
 sources:
   - src/lambda/scheduled-handler.ts
+sources_hash: b581829441ea549816fa989f79bb3e72f45b14ebbe0bd6890ff85156ee2de88c
 ---
 
 # 定期実行 Lambda の骨格

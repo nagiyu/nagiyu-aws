@@ -7,6 +7,7 @@ sources:
   - src/auth-users/in-memory-reader.ts
   - src/auth-users/in-memory-store.ts
   - src/auth-users/factory.ts
+sources_hash: f4675c76a2ba249d93212f07baa36c710655fde6b07e8580c3a77312797456c3
 ---
 
 # auth のユーザー

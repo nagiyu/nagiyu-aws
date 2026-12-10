@@ -1,6 +1,7 @@
 ---
 sources:
   - src/dynamodb/errors.ts
+sources_hash: bbcc7355852be821e4fc4b69df3e38d39e8a897416204e9fc60b2e484ab4d802
 ---
 
 # リポジトリのエラー

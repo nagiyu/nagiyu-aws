@@ -9,6 +9,7 @@ sources:
   - src/error-events/factory.ts
   - src/error-events/report.ts
   - src/error-events/with-error-reporting.ts
+sources_hash: 597ad5aba55324fc997b2126d8ed56eec436e9cb2248fa268e3a3e21fe13ae5d
 ---
 
 # エラーの報告
