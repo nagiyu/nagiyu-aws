@@ -1,16 +1,8 @@
 import { withErrorReporting } from '../../../src/error-events/with-error-reporting.js';
 import { reportErrorEvent } from '../../../src/error-events/report.js';
-import {
-  createErrorEventWriter,
-  resetErrorEventWriter,
-} from '../../../src/error-events/factory.js';
-import { InMemoryErrorEventWriter } from '../../../src/error-events/in-memory-writer.js';
+import { resetErrorEventWriter } from '../../../src/error-events/factory.js';
 
 const TABLE_NAME = 'test-error-events';
-
-function getInMemoryWriter(): InMemoryErrorEventWriter {
-  return createErrorEventWriter() as InMemoryErrorEventWriter;
-}
 
 jest.mock('../../../src/error-events/report.js', () => ({
   reportErrorEvent: jest.fn().mockResolvedValue(null),
