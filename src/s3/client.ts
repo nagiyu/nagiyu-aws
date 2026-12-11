@@ -145,21 +145,48 @@ export async function createPresignedUploadUrl(
 }
 
 /**
+ * ダウンロード用 Presigned URL 生成のオプション
+ */
+export interface PresignedDownloadUrlOptions extends PresignedUrlOptions {
+  /**
+   * ブラウザが保存するときのファイル名。
+   * 渡すと、S3 が応答に `Content-Disposition: attachment` を付けて、この名前で保存させる。
+   * 省略するか空文字なら、`Content-Disposition` を付けず、保存名はブラウザが決める (多くはキーの末尾)。
+   */
+  fileName?: string;
+}
+
+/**
+ * 保存名から `Content-Disposition` の値を組み立てる。
+ * `filename` には ASCII に置き換えた名前を、`filename*` には UTF-8 で符号化した名前を入れる (RFC 6266)。
+ */
+function toAttachmentDisposition(fileName: string): string {
+  const asciiFallback = fileName.replace(/[^\x20-\x7e]|["\\]/g, '_');
+  const encoded = encodeURIComponent(fileName).replace(
+    /['()*]/g,
+    (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`
+  );
+
+  return `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encoded}`;
+}
+
+/**
  * ダウンロード用 Presigned URL（GET）を生成する。
  *
- * @param options - バケット名・キー・有効期限
+ * @param options - バケット名・キー・有効期限・保存名
  * @param client - S3 クライアント（省略時は getS3Client() を使用）
  * @returns ダウンロード用 Presigned URL
  */
 export async function createPresignedDownloadUrl(
-  options: PresignedUrlOptions,
+  options: PresignedDownloadUrlOptions,
   client: S3Client = getS3Client()
 ): Promise<string> {
-  const { bucketName, key, expiresIn } = options;
+  const { bucketName, key, expiresIn, fileName } = options;
 
   const command = new GetObjectCommand({
     Bucket: bucketName,
     Key: key,
+    ...(fileName ? { ResponseContentDisposition: toAttachmentDisposition(fileName) } : {}),
   });
 
   return getSignedUrl(client, command, { expiresIn });
