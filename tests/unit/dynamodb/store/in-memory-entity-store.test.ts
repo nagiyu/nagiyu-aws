@@ -3,7 +3,7 @@ import { InMemoryEntityStore } from '../../../../src/dynamodb/store/in-memory-en
 import type { EntityMapper } from '../../../../src/dynamodb/mapper/entity-mapper.interface.js';
 import { DatabaseError, EntityAlreadyExistsError } from '../../../../src/dynamodb/errors.js';
 import { ENTITY_STORE_ERROR_MESSAGES } from '../../../../src/dynamodb/store/entity-store-support.js';
-import { noteMapper, profileMapper, type Note } from './entity-store-fixtures.js';
+import { noteMapper, profileMapper } from './entity-store-fixtures.js';
 import {
   NOW,
   defineMapperGuardScenarios,
