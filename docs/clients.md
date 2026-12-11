@@ -5,7 +5,7 @@ sources:
   - src/batch/index.ts
   - src/lambda/client.ts
   - src/s3/client.ts
-sources_hash: ecd3e25265c990cd5531c17909038bd6bb6a34a8d8760cec4cb83fb0b1f33ad4
+sources_hash: 580a39f667df9d1099aee04df1c929cf79c3748dc930ea3fbf25a4acd6983001
 ---
 
 # AWS クライアント
