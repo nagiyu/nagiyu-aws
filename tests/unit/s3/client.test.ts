@@ -247,6 +247,66 @@ describe('S3 Client', () => {
       });
     });
 
+    it('fileName を渡すと ResponseContentDisposition に attachment と保存名を入れる', async () => {
+      const mockedGetSignedUrl = getSignedUrl as jest.MockedFunction<typeof getSignedUrl>;
+      mockedGetSignedUrl.mockResolvedValue('https://example.com/download-url');
+
+      await createPresignedDownloadUrl(
+        {
+          bucketName: 'test-bucket',
+          key: 'outputs/job-1/clips.zip',
+          expiresIn: 300,
+          fileName: 'job-1-clips.zip',
+        },
+        {} as unknown as S3Client
+      );
+
+      const MockedGetObjectCommand = GetObjectCommand as jest.MockedClass<typeof GetObjectCommand>;
+      expect(MockedGetObjectCommand).toHaveBeenCalledWith({
+        Bucket: 'test-bucket',
+        Key: 'outputs/job-1/clips.zip',
+        ResponseContentDisposition:
+          'attachment; filename="job-1-clips.zip"; filename*=UTF-8\'\'job-1-clips.zip',
+      });
+    });
+
+    it('ASCII でない文字・引用符・括弧を含む保存名は、filename を置き換え、filename* を符号化する', async () => {
+      const mockedGetSignedUrl = getSignedUrl as jest.MockedFunction<typeof getSignedUrl>;
+      mockedGetSignedUrl.mockResolvedValue('https://example.com/download-url');
+
+      await createPresignedDownloadUrl(
+        {
+          bucketName: 'test-bucket',
+          key: 'outputs/job-1/output.mp4',
+          expiresIn: 300,
+          fileName: '動画 "1" (\\copy).mp4',
+        },
+        {} as unknown as S3Client
+      );
+
+      const MockedGetObjectCommand = GetObjectCommand as jest.MockedClass<typeof GetObjectCommand>;
+      expect(MockedGetObjectCommand.mock.calls[0][0].ResponseContentDisposition).toBe(
+        'attachment; filename="__ _1_ (_copy).mp4"; ' +
+          "filename*=UTF-8''%E5%8B%95%E7%94%BB%20%221%22%20%28%5Ccopy%29.mp4"
+      );
+    });
+
+    it('fileName が空文字なら ResponseContentDisposition を付けない', async () => {
+      const mockedGetSignedUrl = getSignedUrl as jest.MockedFunction<typeof getSignedUrl>;
+      mockedGetSignedUrl.mockResolvedValue('https://example.com/download-url');
+
+      await createPresignedDownloadUrl(
+        { bucketName: 'test-bucket', key: 'outputs/a.mp4', expiresIn: 300, fileName: '' },
+        {} as unknown as S3Client
+      );
+
+      const MockedGetObjectCommand = GetObjectCommand as jest.MockedClass<typeof GetObjectCommand>;
+      expect(MockedGetObjectCommand).toHaveBeenCalledWith({
+        Bucket: 'test-bucket',
+        Key: 'outputs/a.mp4',
+      });
+    });
+
     it('client 省略時は getS3Client() を使用する', async () => {
       const mockedGetSignedUrl = getSignedUrl as jest.MockedFunction<typeof getSignedUrl>;
       mockedGetSignedUrl.mockResolvedValue('https://example.com/download-url');

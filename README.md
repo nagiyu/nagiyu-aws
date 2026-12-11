@@ -40,11 +40,12 @@ PR では `.github/workflows/check.yml` が同じ検査を流す。
 
 ## ブランチとリリース
 
-- 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
-- リリースするときは、`develop` から `release/vX.Y.Z` を切って `package.json` の `version` を上げ (`npm version X.Y.Z --no-git-tag-version` で `package-lock.json` もそろう)、`master` へ PR を出す
+ブランチの扱いとリリースの進め方は、nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) と [リリースの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/release.md) に従う。このリポジトリで違う点は次のとおり。
+
+- 版は `package.json` の `version` に持つ。版の integration の上で、`npm version X.Y.Z --no-git-tag-version` で上げる (`package-lock.json` もそろう)
 - `master` に入ると、その版が未公開なら npmjs.com へ publish される。公開済みなら何もしない
+- dev 環境とロックを持たない。確認は、PR の検査 (`.github/workflows/check.yml`) で行う
 - 依存には、ほかのパッケージの公開済みの版だけを使う
-- 考え方は nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) と同じ
 
 ## ライセンス
 

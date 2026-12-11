@@ -1,6 +1,6 @@
 {
   "name": "@nagiyu/aws",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "nagiyu のサービスが使う、AWS SDK を包んだ共通の関数とクラス",
   "license": "MIT OR Apache-2.0",
   "repository": {
@@ -29,7 +29,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "lint": "eslint 'src/**/*.ts'",
+    "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:package": "bash scripts/check-package.sh"

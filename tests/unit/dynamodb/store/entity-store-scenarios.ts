@@ -36,19 +36,18 @@ export interface Harness<TEntity, TKey> {
 
 const noteKeys = { PK: 'NOTE#n1', SK: 'META' };
 /** 呼び出し側が渡す入力。updatedAt は持たない */
-const note = {
+const noteWithoutCreatedAt = {
   id: 'n1',
   title: '題名',
   memo: 'メモ',
-  createdAt: CREATED,
 };
+const note = { ...noteWithoutCreatedAt, createdAt: CREATED };
 
 /** store が書いた後の姿 (UpdatedAt は now) */
 const stored: Note = { ...note, updatedAt: NOW };
 
 /** createdAt を省略したときの、store が書いた後の姿 (createdAt も now) */
 const storedWithoutCreatedAt: Note = { ...stored, createdAt: NOW };
-const { createdAt: _createdAt, ...noteWithoutCreatedAt } = note;
 
 export function defineNoteScenarios(create: () => Harness<Note, { id: string }>): void {
   let h: Harness<Note, { id: string }>;
@@ -529,8 +528,9 @@ export function defineMapperGuardScenarios(
     const h = create({
       ...noteMapper,
       toItem: (e) => {
-        const { PK: _pk, ...rest } = noteMapper.toItem(e);
-        return rest;
+        const item = noteMapper.toItem(e);
+        delete item.PK;
+        return item;
       },
     });
     await expect(h.store.create(note)).rejects.toBeInstanceOf(DatabaseError);
